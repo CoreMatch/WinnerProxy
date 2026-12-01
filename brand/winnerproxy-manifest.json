@@ -1,0 +1,766 @@
+{
+  "id": "winnerproxy",
+  "name": "Armorial Winner Proxy",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "canonicalPath": "brand/",
+  "canvas": 1000,
+  "grid": 20,
+  "liveArea": 800,
+  "keyline": "horizontal-rect",
+  "stroke": 48,
+  "cornerRadius": 24,
+  "symbol": {
+    "height": 528,
+    "width": 720
+  },
+  "wordmark": {
+    "capHeight": 264,
+    "tracking": 15.15,
+    "trackingUnit": "capHeight",
+    "outlined": true,
+    "text": "WINNERPROXY",
+    "legalName": "Armorial Winner Proxy"
+  },
+  "ratio": {
+    "symbolToCap": 2.0,
+    "gap": 0.4545
+  },
+  "clearSpace": {
+    "unit": "capHeight",
+    "value": 1.0,
+    "minPx": 4,
+    "symbolEquivalent": "0.5H"
+  },
+  "minSize": {
+    "horizontal": 160,
+    "horizontalSmall": 96,
+    "stacked": 64,
+    "symbol": 24,
+    "favicon": 16
+  },
+  "colors": {
+    "primary": "#B35C00",
+    "ink": "#151A20",
+    "paper": "#F5F7F9",
+    "accent": null,
+    "monoBlack": "#000000"
+  },
+  "colorValues": {
+    "primary": {
+      "hex": "#B35C00",
+      "srgb": "179,92,0",
+      "cmyk": "0,49,100,30",
+      "pantone": null
+    },
+    "ink": {
+      "hex": "#151A20",
+      "srgb": "21,26,32",
+      "cmyk": "76,69,61,76",
+      "monoPrint": "DeviceGray / K100",
+      "pantone": null
+    },
+    "paper": {
+      "hex": "#F5F7F9",
+      "srgb": "245,247,249",
+      "cmyk": "2,1,0,0",
+      "pantone": null
+    }
+  },
+  "colorBackgrounds": {
+    "primary-color": {
+      "full": [
+        "#FFFFFF"
+      ],
+      "symbolOnly": [
+        "#F5F5F5",
+        "#F5F7F9",
+        "#000000",
+        "#111111"
+      ],
+      "forbidden": [
+        "#808080"
+      ]
+    },
+    "mono-black": {
+      "full": [
+        "#FFFFFF",
+        "#F5F5F5",
+        "#808080"
+      ],
+      "forbidden": [
+        "#000000",
+        "#111111"
+      ]
+    },
+    "reverse-white": {
+      "full": [
+        "#000000",
+        "#111111"
+      ],
+      "symbolOnly": [
+        "#808080"
+      ],
+      "forbidden": [
+        "#FFFFFF",
+        "#F5F5F5"
+      ]
+    }
+  },
+  "variants": [
+    "primary-color",
+    "mono-black",
+    "reverse-white"
+  ],
+  "files": [
+    {
+      "path": "favicon/favicon.ico",
+      "type": "ico",
+      "lockup": "icon",
+      "variant": "primary-color",
+      "sha256": "1ed4f06382ce42b3476c511cab461c633c9d129c0b3a18adb1d4bf64e7ba25b4"
+    },
+    {
+      "path": "favicon/winnerproxy-appicon-180.png",
+      "type": "png",
+      "lockup": "icon",
+      "variant": "primary-color",
+      "sha256": "ee0a53985d533702efdc4bae6e007d25b8f02f9fe7e0ce55d99e18a2e29857f0"
+    },
+    {
+      "path": "favicon/winnerproxy-maskable-192.png",
+      "type": "png",
+      "lockup": "icon",
+      "variant": "primary-color",
+      "sha256": "1f4ffc78f16d302ee3f2137fe1164f72d24d6bb06df2ca5855b62792bb714ccc"
+    },
+    {
+      "path": "favicon/winnerproxy-maskable-512.png",
+      "type": "png",
+      "lockup": "icon",
+      "variant": "primary-color",
+      "sha256": "3a3986bd381bd61d149473f681f6f0c13b440d4b93310f67cacf71bf60b35073"
+    },
+    {
+      "path": "master/winnerproxy-horizontal-master.svg",
+      "type": "svg",
+      "lockup": "horizontal",
+      "variant": "master",
+      "sha256": "1fc5b2f2b44e358f4d5cdd37fe03bc900c7981d47842e7ec98526bd2a87e5c76"
+    },
+    {
+      "path": "master/winnerproxy-stacked-master.svg",
+      "type": "svg",
+      "lockup": "stacked",
+      "variant": "master",
+      "sha256": "c6f999282e1e483f8dfc82d703e3ee8b1b486bec145fe8fb94b4f2e6aa6e0224"
+    },
+    {
+      "path": "master/winnerproxy-symbol-master.svg",
+      "type": "svg",
+      "lockup": "symbol",
+      "variant": "master",
+      "sha256": "b87c674726492f85aceefb47e9b3d989e6ba7143b96a1090ae19d4e8628da89e"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-mono-black-1280.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 1280,
+      "sha256": "6737274839ef1eb3924290558bcac3be5181f9b2c8de112f48e2605683088139"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-mono-black-160.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 160,
+      "sha256": "325b93a0bf63e0dfbe6d01ceaecadeee855679429393e50dc61bbb307f0196f6"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-mono-black-320.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 320,
+      "sha256": "61c239318ed21a15f87a22ce621cbd5fd4a918336a0f63665f8c9ac3b9b182b2"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-mono-black-640.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 640,
+      "sha256": "7b37a021438dd70ee968ecc862f2e419f7ab644986062deb664e68560f4c91ff"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-mono-black-96.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "size": 96,
+      "sha256": "a250c1f5f90a93e6ef2c939146cf5f39ce1143cf9ef56a461eea647d29480972"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-primary-color-1280.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 1280,
+      "sha256": "0cf52eeb7b5e3b0a0d90acf93d00cf99417e8c97b733317aa369a7447d2bf507"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-primary-color-160.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 160,
+      "sha256": "2ae89bd5c19ee07540bc05ccce2c2ca7e6409eb9e73863658fe73aa8035a2229"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-primary-color-320.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 320,
+      "sha256": "08d6a076b41ce4e3c9966e9bf144dddf33eed916d93712f15fe6cf0c5d04fe8f"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-primary-color-640.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 640,
+      "sha256": "796cc371beebdc76156ef6564cc0c7dcffc06adcd5437fbe446bea0aeb62dc8a"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-primary-color-96.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "size": 96,
+      "sha256": "5b78d6e57590da9b102c429679a3b64da5a187acec265b9e42c7eb28ee32fd93"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-reverse-white-1280.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 1280,
+      "sha256": "36822f04eaf2eb24d87d52d5ae3e79f5ed6a28c32926a77e3dd424a00b87ec71"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-reverse-white-160.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 160,
+      "sha256": "2a304e12f5c6b59a45aff6bca146479710f6ffad82f4ec86e502d52f54b4c3f7"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-reverse-white-320.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 320,
+      "sha256": "2de221da0927f7a6c1b352a3c4b426ddf88a0e6c32b673faf447944b4339a8a1"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-reverse-white-640.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 640,
+      "sha256": "35a5a1187f9c4adb4cf5641ec9c1d51ea91f103a3da1dbcf2d230c3223a3c550"
+    },
+    {
+      "path": "png/winnerproxy-horizontal-reverse-white-96.png",
+      "type": "png",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "size": 96,
+      "sha256": "bc60653ecc3f94b487a7aa9ba5da40a320de2be114b20d1b04c203f23a9005aa"
+    },
+    {
+      "path": "png/winnerproxy-stacked-mono-black-192.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 192,
+      "sha256": "171893c8dd78125ef27e74aeedeba7ac092c6bd3b04cfe0af469e2770c68f413"
+    },
+    {
+      "path": "png/winnerproxy-stacked-mono-black-384.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 384,
+      "sha256": "afed4dbe268b65290e8bf6c29e87ed115047a1606e64fb1b1f6e28c7fcb01a75"
+    },
+    {
+      "path": "png/winnerproxy-stacked-mono-black-64.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 64,
+      "sha256": "bbcd6e33ab7155c142864199360cb927b8305e9c4d6e1c6c86d922e1bee8dab2"
+    },
+    {
+      "path": "png/winnerproxy-stacked-mono-black-768.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 768,
+      "sha256": "19c401f9879950460b7b5d542ffa4fa26d2f5f0120ce7eb33b73ed09a23afbf7"
+    },
+    {
+      "path": "png/winnerproxy-stacked-mono-black-96.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "size": 96,
+      "sha256": "0db8e11733c8ac0b9b46b3121ff84d8960eec8d3bf0ecea3a64fc72d3818e36e"
+    },
+    {
+      "path": "png/winnerproxy-stacked-primary-color-192.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 192,
+      "sha256": "2f0800dc53a1dc6a9e783836087e982f145504b14c96ba7b490580121e9ed20b"
+    },
+    {
+      "path": "png/winnerproxy-stacked-primary-color-384.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 384,
+      "sha256": "c1b5bb45c1dd0a09410368a4a1a5541585fa4e3bc305cf9486ffd172609427fd"
+    },
+    {
+      "path": "png/winnerproxy-stacked-primary-color-64.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 64,
+      "sha256": "0dbbeb42a809807e147737b7b0200a6dba4912aa72366ee75c244b3e8a18d34c"
+    },
+    {
+      "path": "png/winnerproxy-stacked-primary-color-768.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 768,
+      "sha256": "cf53f92d37fc94122c0b681aa132156d36b0cd875c9872c281361779e5d8a9e6"
+    },
+    {
+      "path": "png/winnerproxy-stacked-primary-color-96.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "size": 96,
+      "sha256": "505386ef253764a35369d13bfa3881c641db9a0829643f1ccd553d66528026c7"
+    },
+    {
+      "path": "png/winnerproxy-stacked-reverse-white-192.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 192,
+      "sha256": "5b5ee47542101f4e12ba9cfe9326600f55461c3f749c6abe9c46e4dca33fc102"
+    },
+    {
+      "path": "png/winnerproxy-stacked-reverse-white-384.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 384,
+      "sha256": "014ed1ffa078aea4e8ffa68651cc8430a72d9dd8dd5a1a378f08b58557ff96aa"
+    },
+    {
+      "path": "png/winnerproxy-stacked-reverse-white-64.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 64,
+      "sha256": "099d6dc0284a1fbadbac8bef69beece17db105abf13fb116955c84806011c136"
+    },
+    {
+      "path": "png/winnerproxy-stacked-reverse-white-768.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 768,
+      "sha256": "6b1fda971e26ba50be9285f60ed7508bed818177afb3467d574de53557bd4fe3"
+    },
+    {
+      "path": "png/winnerproxy-stacked-reverse-white-96.png",
+      "type": "png",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "size": 96,
+      "sha256": "9664691a6386a47ca1890b0186576c42c27205cf2901c55bfb8eafb3bae8b2f1"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-1024.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 1024,
+      "sha256": "041a48653bc9bc81f30e2cf3367a97ab0d9f9ed11233e2059daead9acbf7b205"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-128.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 128,
+      "sha256": "f3af3e3241743cb7949165a9c3897383fea09bc85a68c0c111a164cfed1a6e7a"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-16.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 16,
+      "sha256": "c96d528dabd2b48cda51fddff0df74a9700c84dbbc61dc5e44e23314ff3adb76"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-24.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 24,
+      "sha256": "e46e71b54c56daf1f574f1ee0024b3c1398c70a11dc58eedc38d1224b2ca7dd5"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-256.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 256,
+      "sha256": "fea69a2c0df6c06fccd26ce846d8898ad9ff8008c3baa1d6663490c1851b839a"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-32.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 32,
+      "sha256": "e390822d9806218a503ad46bbd3d18a5c14bd6b4a0a01fb3a9a913ddf9d853a2"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-48.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 48,
+      "sha256": "ff95f79a3cf34cc1679cc14cae719ac6221fdd1611f7a53491a37fc02dab1f28"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-512.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 512,
+      "sha256": "b7ed9830bfc27031bf9177b8b866627c99f6aca385b51a76d462dff7b5e72ebb"
+    },
+    {
+      "path": "png/winnerproxy-symbol-mono-black-64.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "size": 64,
+      "sha256": "1671ae1278c7a4813eb1eaabae2a49ac068c7d8001eba09fc72413bc39fc8813"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-1024.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 1024,
+      "sha256": "cb570bf8d5f38115477a7b6fa50460183e5db33e99e40c8d6c0f06016936c79b"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-128.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 128,
+      "sha256": "3d08b43e3bb35e4a58d4fd198d40cce01c5778fc22c478b2fc9870ad9b631095"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-16.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 16,
+      "sha256": "e92a3f66bc9276e2a3c53ab3abc9416b4cd519aa7046078c9f44c70c553d9b04"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-24.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 24,
+      "sha256": "fb3c6cef6b7f4c5ec55908b136fdae14992c80302411e2d9cdf0fa28f661a660"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-256.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 256,
+      "sha256": "424da0ec4bae8c56437c0d56ee4212fe18ea58785f148d8ff2bdefa5b1c61fa2"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-32.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 32,
+      "sha256": "5486d795df0e54f3876ef8d8db38f73c0f7df2b486b5ecc039f2b34fd98da2b3"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-48.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 48,
+      "sha256": "ae50830671769d66af5ebb514bc4b9377bf39678d10fa0d0369c306ccaae8bc0"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-512.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 512,
+      "sha256": "e865a094f35772de049c232a03a9c72854064e083c54ffefeaa898594f64db45"
+    },
+    {
+      "path": "png/winnerproxy-symbol-primary-color-64.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "size": 64,
+      "sha256": "7831948aa66347e1ec9ea7af0abf73f272712b9ef6ee0589ac16242aff658169"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-1024.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 1024,
+      "sha256": "97d80a69ece7bf6c492ffeba14a20878f85e7c52c858518a8bbdebfde03c75c1"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-128.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 128,
+      "sha256": "b708328dd655db75a1a59ed296b84e0df267b2339ea956554fe75a892e2725a0"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-16.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 16,
+      "sha256": "244a96f31fb48b59529620ac6b92f96b93e1cf4bca9b9ec43f5d231c18978d68"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-24.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 24,
+      "sha256": "7c37fd1511917ff1fec2014017c6ee6fb9f85ff7f351998cb339380ef72b935a"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-256.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 256,
+      "sha256": "104225d93f0ec82258b6904273dfaa897da59f07905f4a30dd62702b64195f48"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-32.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 32,
+      "sha256": "7438a49886361fe9afe0c64217d08a6a16237fcd9979310485fc2639120f7d41"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-48.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 48,
+      "sha256": "63d2a3b2c4ec6a31e98a7651f307242d0f8ae389b196c07477aae75ba0d44360"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-512.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 512,
+      "sha256": "e5912b296ea2937c141973b0bd4e1637a4117a70438a7d84874b5b1175f8f80d"
+    },
+    {
+      "path": "png/winnerproxy-symbol-reverse-white-64.png",
+      "type": "png",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "size": 64,
+      "sha256": "768412468860d50548cdc728e02a5739deadc88db0c26616d01e7e87eb7ab132"
+    },
+    {
+      "path": "print/winnerproxy-horizontal-mono-black.eps",
+      "type": "eps",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "sha256": "f5f79e14d9d5691a6e89c4b163d6518caf3d4685d179f006b02adc001d0fa283"
+    },
+    {
+      "path": "print/winnerproxy-horizontal-mono-black.pdf",
+      "type": "pdf",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "sha256": "592bd12ecd1965f48e8a01e827520d2649969367275313bf16016513679e3f9a"
+    },
+    {
+      "path": "print/winnerproxy-horizontal-primary-color.eps",
+      "type": "eps",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "sha256": "71697912aca4303b154dc2c89ff15f92cf64e3065634cf7cbc5a8a3625f69ccd"
+    },
+    {
+      "path": "print/winnerproxy-horizontal-primary-color.pdf",
+      "type": "pdf",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "sha256": "a587c866d72812d1621df834decb1f10b1de7fd99275a5b78bf604d99c2fe838"
+    },
+    {
+      "path": "print/winnerproxy-symbol-mono-black.eps",
+      "type": "eps",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "sha256": "0f58095a18f5994fd77db8bedcaae28d8440aaac5c30bc21c21b257a1ecb1f87"
+    },
+    {
+      "path": "print/winnerproxy-symbol-mono-black.pdf",
+      "type": "pdf",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "sha256": "3b235575579fd70220c83d9af5b3fc868fd72e79e81b9816a48731f1bbfc357f"
+    },
+    {
+      "path": "print/winnerproxy-symbol-primary-color.eps",
+      "type": "eps",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "sha256": "b1000e074a2009e66bc6186c8ccfdecb9008630cfb00c6f8f300b8596196e01b"
+    },
+    {
+      "path": "print/winnerproxy-symbol-primary-color.pdf",
+      "type": "pdf",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "sha256": "07d86f8b0428b896c24cc22bb9f0c9e8dc4a9a914c784be2e2c6d7c543887f6c"
+    },
+    {
+      "path": "svg/winnerproxy-horizontal-mono-black.svg",
+      "type": "svg",
+      "lockup": "horizontal",
+      "variant": "mono-black",
+      "sha256": "b4e1197e28f2718489273496ab4195265cce6467515a4c4b31b502da9e4b6673"
+    },
+    {
+      "path": "svg/winnerproxy-horizontal-primary-color.svg",
+      "type": "svg",
+      "lockup": "horizontal",
+      "variant": "primary-color",
+      "sha256": "12c4b7d67c8d906ff8958b9b4454c47dcbd5af0370b84fd730ec3969e411b2ad"
+    },
+    {
+      "path": "svg/winnerproxy-horizontal-reverse-white.svg",
+      "type": "svg",
+      "lockup": "horizontal",
+      "variant": "reverse-white",
+      "sha256": "abd82723418f3ad3311db7a6b4017d5c0374d5a311bd2e3f1a33ea4990170894"
+    },
+    {
+      "path": "svg/winnerproxy-stacked-mono-black.svg",
+      "type": "svg",
+      "lockup": "stacked",
+      "variant": "mono-black",
+      "sha256": "4b7df31993b2b94039d7eb6fa5536095128f1e0d25e640e14937b36e88f20971"
+    },
+    {
+      "path": "svg/winnerproxy-stacked-primary-color.svg",
+      "type": "svg",
+      "lockup": "stacked",
+      "variant": "primary-color",
+      "sha256": "d856433ca68080cf4bdb68951fc1c14dc28805bdb8f1b0f4a440894712ed4ca2"
+    },
+    {
+      "path": "svg/winnerproxy-stacked-reverse-white.svg",
+      "type": "svg",
+      "lockup": "stacked",
+      "variant": "reverse-white",
+      "sha256": "5a5970c20d537452b5659774a3a5e35979bd12711789f64bd324d9f1cc28cdb8"
+    },
+    {
+      "path": "svg/winnerproxy-symbol-mono-black.svg",
+      "type": "svg",
+      "lockup": "symbol",
+      "variant": "mono-black",
+      "sha256": "8491f037334fdb7c8c93c4e6d0ef0e9c5ea3385f6d312af8590aef5d3f81fc0a"
+    },
+    {
+      "path": "svg/winnerproxy-symbol-primary-color.svg",
+      "type": "svg",
+      "lockup": "symbol",
+      "variant": "primary-color",
+      "sha256": "72f8bf6d8654e6379cb0c10303ddff0fa758ccd3eee08f14959e64252e0f404c"
+    },
+    {
+      "path": "svg/winnerproxy-symbol-reverse-white.svg",
+      "type": "svg",
+      "lockup": "symbol",
+      "variant": "reverse-white",
+      "sha256": "f57cd4a21aabc37d44badcd8b04fbc679029d63e52308a24b1766fd1f0b75281"
+    }
+  ],
+  "deprecated": false,
+  "owners": {
+    "product": "Armorial product owner (TBD)",
+    "design": "WinnerProxy logo design (this session)",
+    "brand": "Brand owner (pending)",
+    "legal": "Legal (pending)"
+  },
+  "approvals": [
+    {
+      "date": "2026-12-02",
+      "role": "design",
+      "result": "self-checked"
+    }
+  ],
+  "pendingApprovals": [
+    "product",
+    "brand",
+    "legal"
+  ],
+  "notes": [
+    "Wordmark uses the product short name WINNERPROXY so the horizontal lockup stays legible at 96px (C=8.68px); the full display name Armorial Winner Proxy is the accessible name.",
+    "Symbol is a two-source single-route fork: Armorial and Mojang enter one join path while keeping distinct terminals (round vs square).",
+    "No animation; static mark is complete. No third-party font is used; letterforms are custom geometry.",
+    "Primary #B35C00 follows the 2026-12-02 brand colour arbitration (previous #0F766E collided with Avalon); routing/passage semantics are preserved."
+  ]
+}
