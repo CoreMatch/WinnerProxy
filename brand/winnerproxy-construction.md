@@ -114,7 +114,7 @@ WinnerProxy 的职责不是「把两种账号合并成一个身份」，而是�
 
 > 对比度按 WCAG 相对亮度计算。50% 灰（`#808080`）是全局最严苛场景：完整锁版禁止使用；仅符号在中灰底可用（Primary 1.20 除外）。单色黑（`#000000`）在中灰底为 5.32:1，可用于完整锁版的单色印刷场景。
 >
-> CMYK 为 Ghostscript 从 sRGB 转换后的实际值（`print/` 内 PDF 已验证：彩印版为 DeviceCMYK，单色版为 DeviceGray，K 单通道）；正式印刷仍需按印厂 ICC 打样，ΔE 目标 ≤2。
+> CMYK 为 sRGB 近似换算；`print/` 内 PDF 由 Ghostscript 转为 DeviceCMYK / DeviceGray，正式印刷仍需按印厂 ICC 打样，ΔE 目标 ≤2。
 
 ## 6. 尺寸与变体
 
