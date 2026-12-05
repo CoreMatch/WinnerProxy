@@ -16,7 +16,7 @@ import (
 )
 
 // sdkManifest mirrors the subset of the SDK package manifest schema
-// (HA-Contract sdk-package.md) Armorial Winner Proxy needs to drive the upload.
+// (MC-Contract sdk-package.md) Armorial Winner Proxy needs to drive the upload.
 type sdkManifest struct {
 	Name    string `json:"name"`
 	Version string `json:"version"`

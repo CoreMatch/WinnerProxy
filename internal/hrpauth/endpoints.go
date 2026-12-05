@@ -92,7 +92,7 @@ func (c *Client) GetProfile(uuid string, unsigned bool) (*PlayerProfile, error) 
 // textures properties are deliberately dropped.
 //
 // The upstream endpoint is POST /api/profiles/minecraft on
-// HRPAuth-Yggdrasil-API with NO extra path segment (HA-Contract
+// HRPAuth-Yggdrasil-API with NO extra path segment (MC-Contract
 // docs/dev/HRPAuth/yggdrasil-api.md §6). The configured base URL already
 // carries the /yggdrasil-api relay prefix when the call goes through the
 // HRPAuth core relay, and the relay strips that prefix before forwarding,

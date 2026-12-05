@@ -51,7 +51,7 @@ implementation).
   both as "verification failed" by Yggdrasil convention — intentional.
 - Constraint: the flow returns Mojang properties with an HA profile id —
   any signature-validation expectations on the server side must tolerate
-  this mix (documented behavior in HA-Contract's WinnerProxy contract).
+  this mix (documented behavior in MC-Contract's WinnerProxy contract).
 
 ## Evidence
 

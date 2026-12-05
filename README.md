@@ -20,7 +20,7 @@ It preserves Mojang UUIDs and skins while protecting Armorial profiles from iden
 
 - [Armorial Winner Proxy deployment](https://wiki.mcnb.dev/deploy/winnerproxy) — service guide
 - [Armorial Wiki](https://wiki.mcnb.dev/) — ecosystem documentation
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — ecosystem API contracts
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — ecosystem API contracts
 
 ## License & provenance
 

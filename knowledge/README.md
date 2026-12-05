@@ -9,7 +9,7 @@ self-hosting and maintenance.
 - These notes serve the people who operate and maintain WinnerProxy. They
   record decisions, their costs, and the evidence behind them.
 - **They do not define externally visible behavior.** External behavior is
-  defined by [Armorial Contract](https://github.com/CoreMatch/HA-Contract) —
+  defined by [Armorial Contract](https://github.com/CoreMatch/MC-Contract) —
   for this service primarily `docs/dev/WinnerProxy/README.md` (the
   "WinnerProxy Service Contract", including the inbound surface and the
   outbound-call table), plus the Yggdrasil protocol documentation under
@@ -38,8 +38,8 @@ self-hosting and maintenance.
 | [0002](./0002-three-stage-hasjoined.md) | Three-stage hasJoined flow | Accepted | `hasJoined` tries HA first, then Mojang, then proxy-registers the Mojang player in HA; ambiguous/negative outcomes return 204, and `username_already_bound` rejects with 204. |
 | [0003](./0003-hrpauth-coupling-points.md) | Coupling points with HRPAuth core | Accepted | WinnerProxy depends on HRPAuth OAuth2 client-credentials plus a fixed set of endpoints (Yggdrasil surface, `/internal/proxy-register`, `/services/*`); two clients (proxy vs management) with credential fallback. |
 | [0004](./0004-upstream-drift-and-dead-calls.md) | Outbound call status and open deployment question | Accepted | All outbound calls succeed against the current upstream (batch failures surface as explicit 502 errors); the compose `HRPAUTH_YGG_URL` value is unverified against the live deployment. |
-| [0005](./0005-contract-status.md) | Contract status | Accepted | WinnerProxy's external surface is documented by [0006](./0006-service-contract.md) (migrated back from HA-Contract `docs/dev/WinnerProxy/README.md`) plus HA-Contract `docs/api/openapi/winnerproxy-business.yaml`. |
-| [0006](./0006-service-contract.md) | WinnerProxy service contract (inbound surface, outbound calls) | Accepted | Migrated back from HA-Contract `docs/dev/WinnerProxy/README.md` on 2026-11-07 (source: HA-Contract@bab2a05). |
+| [0005](./0005-contract-status.md) | Contract status | Accepted | WinnerProxy's external surface is documented by [0006](./0006-service-contract.md) (migrated back from MC-Contract `docs/dev/WinnerProxy/README.md`) plus MC-Contract `docs/api/openapi/winnerproxy-business.yaml`. |
+| [0006](./0006-service-contract.md) | WinnerProxy service contract (inbound surface, outbound calls) | Accepted | Migrated back from MC-Contract `docs/dev/WinnerProxy/README.md` on 2026-11-07 (source: HA-Contract@bab2a05). |
 
-`archive/` holds historical snapshots migrated back from HA-Contract
+`archive/` holds historical snapshots migrated back from MC-Contract
 (`archive/docs/WinnerProxy/`): read-only reference material, may be stale.

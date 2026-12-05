@@ -20,7 +20,7 @@
 
 - [Armorial Winner Proxy 部署](https://wiki.mcnb.dev/deploy/winnerproxy) — 服务指南
 - [Armorial Wiki](https://wiki.mcnb.dev/) — 生态文档
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — 生态 API 契约
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — 生态 API 契约
 
 ## 许可证与来源
 

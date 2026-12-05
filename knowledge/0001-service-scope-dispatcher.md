@@ -46,9 +46,9 @@ account origin** — explicitly *not* a generic multi-upstream proxy pool:
   mislead readers into thinking profile queries fall back to Mojang; they
   do not.
 - Constraint: adding Mojang fallback to profile/batch routes would change
-  externally visible behavior and belongs to HA-Contract's process, not a
+  externally visible behavior and belongs to MC-Contract's process, not a
   local decision.
-- The authoritative inbound/outbound table lives in HA-Contract
+- The authoritative inbound/outbound table lives in MC-Contract
   (`/home/lnb/Desktop/HA/hrpauth/WinnerProxy/knowledge/0006-service-contract.md`);
   this entry records the internal dispatch design.
 
