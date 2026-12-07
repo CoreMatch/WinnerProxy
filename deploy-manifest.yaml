@@ -69,6 +69,8 @@ baremetal:
   artifact:
     source: local_path
     local_path: build/winnerproxy
+    local_versions:
+      "1.3.0-i18n.20261206": build/winnerproxy-i18n-20261206/winnerproxy-linux-amd64
 
 container:
   enabled: false
