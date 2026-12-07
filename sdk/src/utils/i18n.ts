@@ -1,29 +1,14 @@
-import { useEffect } from 'react';
-// @ts-ignore
-import { useTranslation as useTranslationHost } from 'react-i18next';
-// @ts-ignore
-import i18nHost from '../../../../../i18n';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../../../i18n';
+import en from '../locales/en.json';
 import zhCN from '../locales/zh-CN.json';
-import enUS from '../locales/en-US.json';
 
-const resources = {
-  'zh-CN': zhCN,
-  'en-US': enUS,
-};
+const namespace = 'sdk-winnerproxy';
 
-let initialized = false;
+// The host loads the SDK route lazily. Register its bundles before the first render.
+i18n.addResourceBundle('en', namespace, en);
+i18n.addResourceBundle('zh-CN', namespace, zhCN);
 
-export function useTranslation() {
-  const { t, i18n } = useTranslationHost();
-
-  useEffect(() => {
-    if (!initialized && i18nHost) {
-      Object.entries(resources).forEach(([lng, res]) => {
-        i18nHost.addResourceBundle(lng, 'translation', res, true, true);
-      });
-      initialized = true;
-    }
-  }, []);
-
-  return { t, i18n };
+export function useSdkTranslation() {
+  return useTranslation(namespace);
 }

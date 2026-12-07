@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { getRealBackendUrl, buildServiceUrl } from '../utils/proxy';
-import { useTranslation } from '../utils/i18n';
+import { useSdkTranslation } from '../utils/i18n';
 
 function CodeBlock({ children }: { children: React.ReactNode }) {
   return (
@@ -32,7 +32,7 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
 }
 
 export default function WinnerSetup() {
-  const { t } = useTranslation();
+  const { t } = useSdkTranslation();
   const [baseUrl, setBaseUrl] = useState('');
   const [copied, setCopied] = useState(false);
 
