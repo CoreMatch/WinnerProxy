@@ -28,6 +28,13 @@ func main() {
 	}
 
 	cfg := config.Load(cfgPath)
+	if id, secret := os.Getenv("WINNERPROXY_CLIENT_ID"), os.Getenv("WINNERPROXY_CLIENT_SECRET"); id != "" || secret != "" {
+		if id == "" || secret == "" {
+			log.Fatal("WINNERPROXY_CLIENT_ID and WINNERPROXY_CLIENT_SECRET must be supplied together")
+		}
+		cfg.Hrpauth.ClientID, cfg.Hrpauth.ClientSecret = id, secret
+		cfg.Upstreams.Hrpauth.ClientID, cfg.Upstreams.Hrpauth.ClientSecret = id, secret
+	}
 	if _, ferr := os.Stat(cfgPath); ferr == nil {
 		log.Printf("config loaded: %s", cfgPath)
 	}
@@ -76,19 +83,8 @@ func main() {
 		log.Printf("WARN: No Armorial credentials found in config. Management tasks will fail.")
 	}
 
-	// Startup credential resolution: when the configured credentials are
-	// Armorial's built-in super client, they are exchanged for
-	// Armorial Winner Proxy's own low-privilege client via POST /oauth/register
-	// (RFC 7591 protected registration) and the super secret is discarded
-	// from memory. Credentials that are already a per-service client are
-	// reused unchanged (idempotent path — no exchange, no write-back).
-	// Connection-level failures are retried (hrpauth.retry.startup_attempts,
-	// default 10, every startup_interval_sec). If Armorial is still
-	// unreachable afterwards the proxy starts in degraded mode and a
-	// background loop reconnects every reconnect_interval_sec; the
-	// unverified (possibly super) credentials are kept out of every client
-	// until resolution succeeds. Authoritative credential rejections still
-	// abort startup: super credentials must never reach business requests.
+	// Resolve the management credentials before creating runtime clients.
+	// A temporarily unreachable Core can be retried in degraded mode.
 	retryCfg := cfg.Hrpauth.Retry.Normalized()
 	resolved := true
 	var superID, superSecret string
@@ -175,27 +171,12 @@ func main() {
 	}
 }
 
-// resolveCredentialsWithRetry runs the presence bootstrap plus credential
-// resolution, retrying connection-level failures (hrpauth.ErrUpstream) up
-// to retry.StartupAttempts times, retry.StartupIntervalSec apart. An
-// authoritative rejection aborts startup immediately — retrying cannot
-// fix wrong credentials. When all attempts fail with connection errors
-// the last error is returned so the caller can start in degraded mode.
+// resolveCredentialsWithRetry retries transport failures before degraded startup.
 func resolveCredentialsWithRetry(mgmtURL string, cfg *config.Config, clientID, clientSecret string, retry config.RetryConfig) (*hrpauth.Resolution, error) {
 	interval := time.Duration(retry.StartupIntervalSec) * time.Second
 	var lastErr error
 	for attempt := 1; attempt <= retry.StartupAttempts; attempt++ {
-		// The register endpoint only accepts presence-registered service
-		// names, so the bonjour handshake goes first. It is a plain
-		// request: no token may be attached before the credentials are
-		// resolved (the super secret is used for the exchange call only).
-		if cfg.Hrpauth.Presence.Enabled {
-			if err := hrpauth.RegisterPresencePlain(mgmtURL, buildPresenceRequest(cfg.Hrpauth.Presence, nil), nil); err != nil {
-				log.Printf("Presence: bootstrap registration failed: %v (a super-credential exchange will be rejected until presence succeeds)", err)
-			}
-		}
-
-		res, err := hrpauth.ResolveServiceCredentials(mgmtURL, cfg.Hrpauth.Presence.Name, clientID, clientSecret, nil)
+		res, err := resolveArmorialCredentials(mgmtURL, cfg, clientID, clientSecret)
 		if err == nil {
 			return res, nil
 		}
@@ -212,8 +193,16 @@ func resolveCredentialsWithRetry(mgmtURL string, cfg *config.Config, clientID, c
 	return nil, lastErr
 }
 
+func resolveArmorialCredentials(mgmtURL string, cfg *config.Config, clientID, clientSecret string) (*hrpauth.Resolution, error) {
+	scopes := []string{"ops.presence.key"}
+	if cfg.Hrpauth.SDK.Enabled {
+		scopes = append(scopes, "ops.sdk.write")
+	}
+	return hrpauth.ResolveServiceCredentials(mgmtURL, cfg.Hrpauth.Presence.Name, clientID, clientSecret, nil, scopes...)
+}
+
 // reconnectToHrpauth is the degraded-startup recovery loop: it retries
-// the presence bootstrap plus credential resolution every interval until
+// credential resolution every interval until
 // Armorial answers. On success the verified credentials are installed into
 // both clients and the deferred SDK/presence registrations run. An
 // authoritative credential rejection stops the loop with a loud error —
@@ -222,13 +211,7 @@ func resolveCredentialsWithRetry(mgmtURL string, cfg *config.Config, clientID, c
 func reconnectToHrpauth(mgmtURL string, cfg *config.Config, cfgPath, superID, superSecret string, mgmtCli, proxyCli *hrpauth.Client, interval time.Duration) {
 	for {
 		time.Sleep(interval)
-		if cfg.Hrpauth.Presence.Enabled {
-			if err := hrpauth.RegisterPresencePlain(mgmtURL, buildPresenceRequest(cfg.Hrpauth.Presence, nil), nil); err != nil {
-				log.Printf("Armorial reconnect: presence bootstrap failed: %v — next attempt in %s", err, interval)
-				continue
-			}
-		}
-		res, err := hrpauth.ResolveServiceCredentials(mgmtURL, cfg.Hrpauth.Presence.Name, superID, superSecret, nil)
+		res, err := resolveArmorialCredentials(mgmtURL, cfg, superID, superSecret)
 		if err != nil {
 			if errors.Is(err, hrpauth.ErrUpstream) {
 				log.Printf("Armorial reconnect failed: %v — next attempt in %s", err, interval)
@@ -373,22 +356,8 @@ func buildPresenceRequest(cfg config.PresenceConfig, meta map[string]interface{}
 	return req
 }
 
-// applyResolvedCredentials completes a successful super-credential
-// exchange: every in-memory config field that carried the super pair is
-// overwritten with the exchanged low-privilege pair (so no client is ever
-// constructed with the super secret and no live reference to it remains),
-// then the config-file write-back is attempted.
-//
-// Write-back outcomes:
-//   - entrypoint-rendered deployment (CONFIG_TEMPLATE/RENDERED_CONFIG):
-//     the file would be re-rendered on the next container start, so
-//     nothing is written and the operator is pointed at the
-//     template/environment side;
-//   - write failure: not fatal — the service keeps running with the
-//     in-memory credentials, but the next startup will exchange again;
-//   - success: the file holds the low-privilege pair (atomic rename,
-//     .bak of the previous content, permissions tightened to 0600), so
-//     the next startup takes the idempotent path directly.
+// applyResolvedCredentials switches runtime clients to the dedicated pair
+// and writes it back when the bootstrap pair came from local YAML.
 func applyResolvedCredentials(cfg *config.Config, cfgPath, superID, superSecret string, res *hrpauth.Resolution) {
 	if cfg.Hrpauth.ClientID == superID && cfg.Hrpauth.ClientSecret == superSecret {
 		cfg.Hrpauth.ClientID = res.ClientID
@@ -399,14 +368,14 @@ func applyResolvedCredentials(cfg *config.Config, cfgPath, superID, superSecret 
 		cfg.Upstreams.Hrpauth.ClientSecret = res.ClientSecret
 	}
 
-	if config.IsRenderedDeployment() {
-		log.Printf("WARN: config file is entrypoint-rendered (CONFIG_TEMPLATE/RENDERED_CONFIG); per-service credentials were NOT written back — set WINNERPROXY_CLIENT_ID/WINNERPROXY_CLIENT_SECRET on the template/environment side instead; this deployment will exchange again on every start")
+	if config.IsRenderedDeployment() || os.Getenv("WINNERPROXY_CLIENT_SECRET") != "" {
+		log.Printf("credentials: replace the deployment bootstrap input with the dedicated %q credential before restarting", res.ClientID)
 		return
 	}
 	n, err := config.RewriteClientCredentials(cfgPath, superID, superSecret, res.ClientID, res.ClientSecret)
 	if err != nil {
-		log.Printf("ERROR: config file could not be rewritten with the per-service credentials (the service keeps running with the in-memory credentials): %v — next startup will perform the exchange again", err)
+		log.Printf("ERROR: config file could not be rewritten with the per-service credentials (the service keeps running with the in-memory credentials): %v; inject the dedicated credential before restarting", err)
 		return
 	}
-	log.Printf("credentials: config file rewritten with per-service client %q (sections replaced=%d, previous content kept at %s.bak)", res.ClientID, n, cfgPath)
+	log.Printf("credentials: config file rewritten with per-service client %q (sections replaced=%d)", res.ClientID, n)
 }
