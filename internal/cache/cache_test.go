@@ -45,33 +45,6 @@ func TestHAProfile_Miss(t *testing.T) {
 	}
 }
 
-func TestMojangProfile_RoundTrip(t *testing.T) {
-	c := newCache()
-	if err := c.SetMojangProfile("alice", sampleProfile("moj-1", "alice")); err != nil {
-		t.Fatalf("set: %v", err)
-	}
-	got, ok := c.GetMojangProfile("alice")
-	if !ok || got.ID != "moj-1" {
-		t.Errorf("got ok=%v p=%+v", ok, got)
-	}
-}
-
-func TestNamespacesAreSeparate(t *testing.T) {
-	// HA keyspace uses uuid, Mojang keyspace uses username; they
-	// must not collide even if the strings happen to be equal.
-	c := newCache()
-	_ = c.SetHAProfile("shared", sampleProfile("shared", "ha-name"))
-	_ = c.SetMojangProfile("shared", sampleProfile("shared", "moj-name"))
-	ha, _ := c.GetHAProfile("shared")
-	mj, _ := c.GetMojangProfile("shared")
-	if ha.Name != "ha-name" {
-		t.Errorf("HA name: %s", ha.Name)
-	}
-	if mj.Name != "moj-name" {
-		t.Errorf("Mojang name: %s", mj.Name)
-	}
-}
-
 func TestNoop(t *testing.T) {
 	n := cache.NewNoop()
 	if err := n.SetHAProfile("x", sampleProfile("x", "y")); err != nil {

@@ -15,9 +15,3 @@ func (Noop) GetHAProfile(string) (*hrpauth.PlayerProfile, bool) { return nil, fa
 
 // SetHAProfile implements ProfileCache.
 func (Noop) SetHAProfile(string, *hrpauth.PlayerProfile) error { return nil }
-
-// GetMojangProfile implements ProfileCache.
-func (Noop) GetMojangProfile(string) (*hrpauth.PlayerProfile, bool) { return nil, false }
-
-// SetMojangProfile implements ProfileCache.
-func (Noop) SetMojangProfile(string, *hrpauth.PlayerProfile) error { return nil }

@@ -226,60 +226,32 @@ func TestHasJoinedStage1Hit(t *testing.T) {
 	}
 }
 
-// TestHasJoinedStage2CacheHit checks the cache short-circuit: when
-// the Mojang profile for a username is already cached, the handler
-// must skip the upstream Mojang call but still invoke the HA
-// /register endpoint.
-func TestHasJoinedStage2CacheHit(t *testing.T) {
+func TestHasJoinedVerifiesEachMojangSession(t *testing.T) {
 	ha, srv := newFakeHA(t)
+	var registrations atomic.Int32
 	ha.hasJoin = func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	}
-	var mjCalled atomic.Int32
-	mj := &fakeMojang{hasJoinedFn: func(url.Values) (*hrpauth.PlayerProfile, error) {
-		mjCalled.Add(1)
-		return nil, hrpauth.ErrNoProfile
-	}}
 	ha.register = func(w http.ResponseWriter, r *http.Request) {
-		var body map[string]any
-		_ = json.NewDecoder(r.Body).Decode(&body)
-		if body["mojang_uuid"] != "moj-uuid-1" {
-			t.Errorf("expected mojang_uuid=moj-uuid-1, got %v", body["mojang_uuid"])
+		registrations.Add(1)
+		_ = json.NewEncoder(w).Encode(hrpauth.RegisterResponse{ProfileID: "ha-profile-id-9"})
+	}
+	mj := &fakeMojang{hasJoinedFn: func(q url.Values) (*hrpauth.PlayerProfile, error) {
+		if q.Get("serverId") != "test" {
+			return nil, hrpauth.ErrNoProfile
 		}
-		_ = json.NewEncoder(w).Encode(hrpauth.RegisterResponse{
-			Success:   true,
-			ProfileID: "ha-profile-id-9",
-		})
-	}
-	c := newCache()
-	c.SetMojangProfile("alice", &hrpauth.PlayerProfile{
-		ID:   "moj-uuid-1",
-		Name: "alice",
-		Properties: []hrpauth.PlayerProperty{{
-			Name: "textures", Value: "moj-skin", Signature: "sig",
-		}},
-	})
-	eng := buildRouter(t, srv, mj, c)
+		return &hrpauth.PlayerProfile{ID: "moj-uuid-1", Name: "alice"}, nil
+	}}
+	eng := buildRouter(t, srv, mj, newCache())
 
-	w := doRequest(eng, http.MethodGet, hasJoinedURL("alice"), "")
-	if w.Code != http.StatusOK {
-		t.Fatalf("status: %d, body: %s", w.Code, w.Body.String())
+	if w := doRequest(eng, http.MethodGet, hasJoinedURL("alice"), ""); w.Code != http.StatusOK {
+		t.Fatalf("first join status = %d, want 200", w.Code)
 	}
-	var p hrpauth.PlayerProfile
-	if err := json.NewDecoder(w.Body).Decode(&p); err != nil {
-		t.Fatalf("decode: %v", err)
+	if w := doRequest(eng, http.MethodGet, "/sessionserver/session/minecraft/hasJoined?username=alice&serverId=other", ""); w.Code != http.StatusNoContent {
+		t.Fatalf("second join status = %d, want 204", w.Code)
 	}
-	if p.ID != "ha-profile-id-9" {
-		t.Errorf("profile_id: got %q want ha-profile-id-9", p.ID)
-	}
-	if p.Name != "alice" {
-		t.Errorf("name: got %q want alice", p.Name)
-	}
-	if len(p.Properties) != 1 || p.Properties[0].Value != "moj-skin" {
-		t.Errorf("expected mojang skin passthrough, got %+v", p.Properties)
-	}
-	if mjCalled.Load() != 0 {
-		t.Errorf("mojang should not be called on cache hit, got %d", mjCalled.Load())
+	if got := registrations.Load(); got != 1 {
+		t.Fatalf("proxy registrations = %d, want 1", got)
 	}
 }
 

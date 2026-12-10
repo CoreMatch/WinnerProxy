@@ -19,8 +19,7 @@ import (
 // TestHasJoinedCleanThreeStageSuccess covers the canonical path with a
 // clean stage-1 miss: HA 204 (no profile), Mojang hit, proxy-register
 // success. The response carries the HA profile_id with the Mojang skin
-// properties; the query is passed through verbatim to HA and the Mojang
-// profile is cached for subsequent attempts.
+// properties. The query is passed through verbatim to HA.
 func TestHasJoinedCleanThreeStageSuccess(t *testing.T) {
 	ha, srv := newFakeHA(t)
 	var gotUsername, gotServerID atomic.Value
@@ -66,9 +65,6 @@ func TestHasJoinedCleanThreeStageSuccess(t *testing.T) {
 	if gotUsername.Load() != "dave" || gotServerID.Load() != "test" {
 		t.Errorf("query not passed through verbatim: username=%v serverId=%v",
 			gotUsername.Load(), gotServerID.Load())
-	}
-	if _, ok := c.GetMojangProfile("dave"); !ok {
-		t.Error("expected the positive Mojang answer to be cached")
 	}
 }
 
@@ -149,53 +145,6 @@ func TestHasJoinedRegister400InvalidUUID(t *testing.T) {
 	}
 	c := newCache()
 	eng := buildRouter(t, srv, mj, c)
-
-	w := doRequest(eng, http.MethodGet, hasJoinedURL("alice"), "")
-	if w.Code != http.StatusServiceUnavailable {
-		t.Fatalf("status = %d, want 503 (body=%s)", w.Code, w.Body.String())
-	}
-}
-
-// TestHasJoinedStage2CacheHitUsernameBound covers the cache
-// short-circuit variant of the bound rejection: a cached Mojang profile
-// skips the Mojang roundtrip, the register still 409s with
-// username_already_bound, and the join is rejected with 204.
-func TestHasJoinedStage2CacheHitUsernameBound(t *testing.T) {
-	ha, srv := newFakeHA(t)
-	ha.hasJoin = func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusNoContent)
-	}
-	mj := &fakeMojang{hasJoinedFn: func(url.Values) (*hrpauth.PlayerProfile, error) {
-		t.Fatal("mojang must not be called on stage-2 cache hit")
-		return nil, nil
-	}}
-	ha.register = func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusConflict)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "username_already_bound"})
-	}
-	c := newCache()
-	c.SetMojangProfile("alice", &hrpauth.PlayerProfile{ID: "moj-uuid-1", Name: "alice"})
-	eng := buildRouter(t, srv, mj, c)
-
-	w := doRequest(eng, http.MethodGet, hasJoinedURL("alice"), "")
-	if w.Code != http.StatusNoContent {
-		t.Fatalf("status = %d, want 204 (body=%s)", w.Code, w.Body.String())
-	}
-}
-
-// TestHasJoinedStage2CacheHitRegister5xx covers the cache short-circuit
-// with a failing register: the handler answers 503.
-func TestHasJoinedStage2CacheHitRegister5xx(t *testing.T) {
-	ha, srv := newFakeHA(t)
-	ha.hasJoin = func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusNoContent)
-	}
-	ha.register = func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusInternalServerError)
-	}
-	c := newCache()
-	c.SetMojangProfile("alice", &hrpauth.PlayerProfile{ID: "moj-uuid-1", Name: "alice"})
-	eng := buildRouter(t, srv, &fakeMojang{}, c)
 
 	w := doRequest(eng, http.MethodGet, hasJoinedURL("alice"), "")
 	if w.Code != http.StatusServiceUnavailable {

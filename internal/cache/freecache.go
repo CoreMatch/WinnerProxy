@@ -12,11 +12,7 @@ import (
 )
 
 const (
-	// Key prefixes isolate the two namespaces inside the single
-	// freecache instance. Armorial profiles and Mojang profiles live in
-	// the same store but with disjoint key sets.
-	keyPrefixHA     = "ha:profile:"
-	keyPrefixMojang = "mojang:hasjoined:"
+	keyPrefixHA = "ha:profile:"
 	// valueOverhead is the approximate fixed bytes per entry that
 	// freecache accounts for beyond the raw key+value.
 	valueOverhead = 64
@@ -59,13 +55,6 @@ func haKey(uuid string) []byte {
 	return k
 }
 
-func mojangKey(username string) []byte {
-	k := make([]byte, 0, len(keyPrefixMojang)+len(username))
-	k = append(k, keyPrefixMojang...)
-	k = append(k, username...)
-	return k
-}
-
 // GetHAProfile implements ProfileCache.
 func (f *FreeCache) GetHAProfile(uuid string) (*hrpauth.PlayerProfile, bool) {
 	if f == nil {
@@ -99,41 +88,6 @@ func (f *FreeCache) SetHAProfile(uuid string, p *hrpauth.PlayerProfile) error {
 		// the next request will simply re-query the upstream.
 		if !errors.Is(err, freecache.ErrLargeEntry) {
 			log.Printf("profile cache: set Armorial uuid=%s: %v", uuid, err)
-		}
-		return err
-	}
-	return nil
-}
-
-// GetMojangProfile implements ProfileCache.
-func (f *FreeCache) GetMojangProfile(username string) (*hrpauth.PlayerProfile, bool) {
-	if f == nil {
-		return nil, false
-	}
-	v, err := f.c.Get(mojangKey(username))
-	if err != nil {
-		return nil, false
-	}
-	var p hrpauth.PlayerProfile
-	if err := json.Unmarshal(v, &p); err != nil {
-		log.Printf("profile cache: decode Mojang profile name=%s: %v", username, err)
-		return nil, false
-	}
-	return &p, true
-}
-
-// SetMojangProfile implements ProfileCache.
-func (f *FreeCache) SetMojangProfile(username string, p *hrpauth.PlayerProfile) error {
-	if f == nil || p == nil {
-		return nil
-	}
-	v, err := json.Marshal(p)
-	if err != nil {
-		return err
-	}
-	if err := f.c.Set(mojangKey(username), v, f.ttlSeconds); err != nil {
-		if !errors.Is(err, freecache.ErrLargeEntry) {
-			log.Printf("profile cache: set Mojang name=%s: %v", username, err)
 		}
 		return err
 	}

@@ -29,8 +29,7 @@ type Handler struct {
 // New constructs a Handler. hrpauthCli is used for the three-stage
 // HasJoined and the direct Armorial calls in QueryProfile / BatchQuery /
 // YggdrasilRoot. services is used to locate the MojangService for
-// stage 2. c is consulted for HA profile (uuid-keyed) and Mojang
-// profile (username-keyed) caching; pass cache.NewNoop() to disable.
+// stage 2. c caches HA profile lookups by UUID; pass cache.NewNoop() to disable.
 func New(services []proxy.UpstreamService, hrpauthCli *hrpauth.Client, c cache.ProfileCache) *Handler {
 	if c == nil {
 		c = cache.NewNoop()
@@ -72,38 +71,7 @@ func (h *Handler) HasJoined(c *gin.Context) {
 		log.Printf("Armorial hasJoined error, falling back to mojang: %v", err)
 	}
 
-	username := c.Query("username")
-	// Stage 2: Mojang auth path. Check the cache first so repeated
-	// join attempts for the same username within the TTL avoid a
-	// Mojang roundtrip.
-	if username != "" {
-		if cached, ok := h.Cache.GetMojangProfile(username); ok {
-			password, perr := generatePassword()
-			if perr != nil {
-				log.Printf("generate password failed: %v", perr)
-				c.JSON(http.StatusInternalServerError, gin.H{"error": "auth backend unavailable"})
-				return
-			}
-			reg, rerr := h.Hrpauth.RegisterByProxy(cached.Name, cached.ID, password)
-			switch {
-			case errors.Is(rerr, hrpauth.ErrUsernameBound):
-				log.Printf("username_already_bound, rejecting mojang player: name=%s uuid=%s",
-					cached.Name, cached.ID)
-				c.Status(http.StatusNoContent)
-			case rerr != nil:
-				log.Printf("Armorial register failed: %v", rerr)
-				c.JSON(http.StatusServiceUnavailable, gin.H{"error": "auth backend unavailable"})
-			default:
-				c.JSON(http.StatusOK, &hrpauth.PlayerProfile{
-					ID:         reg.ProfileID,
-					Name:       cached.Name,
-					Properties: cached.Properties,
-				})
-			}
-			return
-		}
-	}
-
+	// Stage 2: verify the current join with Mojang.
 	mojang := h.findMojang()
 	if mojang == nil {
 		c.Status(http.StatusNoContent)
@@ -113,11 +81,6 @@ func (h *Handler) HasJoined(c *gin.Context) {
 	if err != nil || mojangProfile == nil {
 		c.Status(http.StatusNoContent)
 		return
-	}
-
-	// Cache the positive Mojang response for subsequent attempts.
-	if mojangProfile.Name != "" {
-		_ = h.Cache.SetMojangProfile(mojangProfile.Name, mojangProfile)
 	}
 
 	// Stage 3: proxy-register in HA.
