@@ -1,0 +1,48 @@
+# WinnerProxy 交付配置（grail ci）。
+# 本仓声明自身的构建配方与运行需求；生产拓扑、依赖顺序与退役意图见环境清单
+# ../../maintanance/Cupbearer/deploy/environments/production.yaml（路径按 HA 工作区
+# 的分组目录布局；单仓 CI 需把 CoreMatch/Cupbearer 检出到同一相对位置）。
+# 令牌只从环境变量读取，秘密不进本文件（见 Grail README）。
+projects:
+  winnerproxy:
+    repo: .
+    git_repo: CoreMatch/WinnerProxy
+    service_id: winnerproxy
+    grail_project: winnerproxy
+    channel: ci
+    build:
+      check:
+        - go vet ./...
+        - go test ./...
+      build:
+        - 'CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o ./build/winnerproxy .'
+      platforms: [linux-amd64]
+      artifacts:
+        - {resource: winnerproxy, path: build/winnerproxy, platform: linux-amd64}
+    # 启动期向 Armorial 自助换取凭据并直连 Yggdrasil-API，属运行期依赖；
+    # 跨服务顺序见环境清单。
+    depends_on: []
+    desired:
+      manager: aapanel
+      install_root: /www/wwwroot/wp
+      work_dir: ""
+      binary_name: winnerproxy
+      panel_name: winnerproxy
+      ports:
+        - {name: http, port: 2777}
+      domains: []
+      health: {kind: http, target: /health, expect_status: 200}
+      config_refs: [config.yml]
+    migrations: []
+    constraints:
+      baseline: ""
+      change_scope: [binary]
+      required_capabilities: [read, modify, start, recover]
+      verification: ["health /health 200", "smoke hasjoined-probe"]
+      approval_required: false
+environments:
+  production:
+    grail_base_url: http://www.lan:2780
+    cupbearer_base_url: http://www.lan:2700
+    env_manifest: ../../maintanance/Cupbearer/deploy/environments/production.yaml
+    platform: linux-amd64
