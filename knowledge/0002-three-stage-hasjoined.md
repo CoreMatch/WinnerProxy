@@ -25,9 +25,9 @@ verbatim to HA, so future HA-side parameters need no WinnerProxy change):
    - 5xx/network error → log and fall through to Mojang (availability
      choice: a sick HA should not block Mojang players).
 2. **Stage 2 — Mojang**: `GET {official}/session/minecraft/hasJoined`
-   (only when `upstreams.official.enabled`). Positive results are cached
-   username-keyed so repeated join attempts within the TTL avoid a Mojang
-   roundtrip. Cache hit or fresh hit proceeds to stage 3.
+   (only when `upstreams.official.enabled`). The current implementation
+   verifies each join against Mojang. A successful verification proceeds to
+   stage 3.
 3. **Stage 3 — proxy-register**: `POST {hrpauth}/internal/proxy-register`
    with the service's `X-Internal-Key`, the Mojang name/UUID and a random
    16-byte password (base64url; never used by the player). On success the
@@ -38,9 +38,9 @@ verbatim to HA, so future HA-side parameters need no WinnerProxy change):
    - Other failures → 503 "auth backend unavailable".
    - Mojang upstream disabled or Mojang said no → **204**.
 
-Caching: HA profiles under uuid keys, Mojang profiles under username keys
-(freecache; default 100 MiB / 300 s TTL; `cache.size=0` disables via a noop
-implementation).
+Caching: the current implementation caches HA profile lookups by UUID
+(freecache; default 100 MiB / 300 s TTL; `cache.size=0` uses a noop
+implementation). Earlier revisions also cached Mojang results by username.
 
 ## Consequences
 
@@ -55,14 +55,12 @@ implementation).
 
 ## Evidence
 
-- Flow implementation: `internal/handler/handler.go::HasJoined`; stage
-  comments at `internal/handler/handler.go:L49-L53 fp=ca96f8aa ~ Three-stage flow:`.
+- Flow and current join verification: `internal/handler/handler.go::HasJoined`.
 - HA empty-200 → ErrNoProfile: `internal/hrpauth/endpoints.go::HasJoined`
   (empty-profile check in the 200 branch).
 - Mojang leg: `internal/proxy/mojang.go::HasJoined` (204/404 →
   ErrNoProfile).
-- Mojang username cache: `internal/handler/handler.go::GetMojangProfile`,
-  `internal/handler/handler.go::SetMojangProfile`.
+- Current profile cache: `internal/cache/freecache.go::SetHAProfile`.
 - Proxy-register call and error mapping:
   `internal/handler/handler.go::RegisterByProxy`; client
   `internal/hrpauth/endpoints.go::RegisterByProxy`; random password
