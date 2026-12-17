@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useMatch } from 'react-router-dom';
 import {
   Box,
   Button,
@@ -32,6 +33,7 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
 }
 
 export default function WinnerSetup() {
+  const standalone = useMatch('/winner-proxy');
   const { t } = useSdkTranslation();
   const [baseUrl, setBaseUrl] = useState('');
   const [copied, setCopied] = useState(false);
@@ -70,9 +72,11 @@ export default function WinnerSetup() {
 
   return (
     <Box sx={{ maxWidth: 800, mx: 'auto', p: 3, display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <Typography variant="h5" component="h1">
-        {t('winnerproxy.setup.title')}
-      </Typography>
+      {standalone && (
+        <Typography variant="h5" component="h1">
+          {t('winnerproxy.setup.title')}
+        </Typography>
+      )}
 
       <Typography variant="body1">
         {t('winnerproxy.setup.description')}

@@ -1,14 +1,14 @@
 {
   "winnerproxy": {
     "setup": {
-      "title": "Armorial Winner Proxy Configuration",
-      "description": "Armorial Winner Proxy is a Yggdrasil proxy service that supports dual backends: Armorial and Mojang. Using this API address, you can log in with both Armorial and official Mojang accounts.",
-      "api_url": "Armorial Winner Proxy API URL",
+      "title": "Winner Proxy",
+      "description": "Use this Yggdrasil proxy to sign in with either an Armorial or a Mojang account.",
+      "api_url": "Proxy URL",
       "copy": "Copy URL",
       "copied": "Copied!",
       "usage_title": "Instructions",
       "usage_step_1": "Use Authlib Injector or Loki.",
-      "usage_step_2": "Set Armorial Winner Proxy as the upstream."
+      "usage_step_2": "Set the proxy URL above as the upstream."
     }
   }
 }
